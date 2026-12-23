@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Text,
   View,
-  ViewToken,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Colors from '../../constants/Colors';
@@ -17,13 +16,15 @@ import { Motorcycle } from '../../types';
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = width - 64;
 
+type OnViewableItemsChanged = NonNullable<React.ComponentProps<typeof FlatList>['onViewableItemsChanged']>;
+
 export default function HomeScreen() {
   const { motos } = useMotos();
   const [activeIndex, setActiveIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
-  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    if (viewableItems.length > 0 && viewableItems[0].index !== null) {
+  const onViewableItemsChanged = useRef<OnViewableItemsChanged>(({ viewableItems }) => {
+    if (viewableItems.length > 0 && viewableItems[0].index != null) {
       setActiveIndex(viewableItems[0].index);
     }
   }).current;

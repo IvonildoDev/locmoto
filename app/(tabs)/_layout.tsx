@@ -43,7 +43,7 @@ export default function TabLayout() {
         options={{
           title: 'Início',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -52,7 +52,7 @@ export default function TabLayout() {
         options={{
           title: 'Motos',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name="bicycle" color={color} focused={focused} />
+            <TabBarIcon name="bicycle" color={color as string} focused={focused} />
           ),
         }}
       />
@@ -61,7 +61,7 @@ export default function TabLayout() {
         options={{
           title: 'Relatório',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'bar-chart' : 'bar-chart-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'bar-chart' : 'bar-chart-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -70,7 +70,7 @@ export default function TabLayout() {
         options={{
           title: 'Cliente',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'person' : 'person-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'person' : 'person-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
@@ -79,7 +79,7 @@ export default function TabLayout() {
         options={{
           title: 'Vistoria',
           tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'clipboard' : 'clipboard-outline'} color={color} focused={focused} />
+            <TabBarIcon name={focused ? 'clipboard' : 'clipboard-outline'} color={color as string} focused={focused} />
           ),
         }}
       />
